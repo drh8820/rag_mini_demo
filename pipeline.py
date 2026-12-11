@@ -25,24 +25,23 @@ from embedding_model_config import (
 ROOT = Path(__file__).resolve().parent
 QUERY_PREFIX = "search_query: "
 TOP_K = 5
-# 保留模型版本，使用 Router 目录中支持该模型及结构化输出的 DeepInfra。
+
 GENERATION_MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017:deepinfra"
 GENERATION_BASE_URL = "https://router.huggingface.co/v1"
 MAX_CITES_PER_CLAIM = 3
-FORMAT_RETRY_LIMIT = 1  # 独立格式重试额度，不与生成或 HTTP 传输重试混用。
+FORMAT_RETRY_LIMIT = 1 
 MESSAGE_CITE_PATTERN = re.compile(r"T[1-9]\d*-(?:0[1-9]|[1-9]\d+)")
 VALIDATION_MODEL = GENERATION_MODEL
 VALIDATION_LOG_DIR = ROOT / "pipeline_validation_logs"
 RUN_LOG_DIR = ROOT / "pipeline_runs"
-# 每次进程启动加载一次指令，调用时原样使用；日志保存快照及 hash 供实验追踪。
+
 VALIDATOR_PROMPT_SHA256 = hashlib.sha256(VALIDATOR_PROMPT.encode("utf-8")).hexdigest()
 
-# 在这里设置本次检索的用户和问题。
+# set the user's id to use and the query
 id = 1
 question = "Why could local version identifiers not be used in wheel filenames?"
 
-# MATERIALIZED 先确定可见线程，再全量算距离：不因 HNSW 的后置过滤而漏掉候选。
-# 所有动态值均参数化；messages 只从已选中的线程中读取。
+
 RETRIEVE_SQL = """
 WITH visible_threads AS MATERIALIZED (
     SELECT t.thread_id, t.subject, t.channel_id, t.start_ts, t.end_ts,

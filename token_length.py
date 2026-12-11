@@ -39,16 +39,16 @@ def main():
         threads = json.load(file)["threads"]
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, revision=MODEL_REVISION)
     results = check_threads(threads, tokenizer)
-    print(f"输入文件：{JSON_PATH}")
-    print(f"已检查 {len(results)} 个线程（包含前缀及特殊 token）。")
+    print(f"Input: {JSON_PATH}")
+    print(f"Checked {len(results)} threads")
     oversized = [row for row in results if row["token_count"] > INPUT_TOKEN_LIMIT]
-    print(f"超过安全检查阈值 {INPUT_TOKEN_LIMIT} token 的线程（模型上限 {MODEL_MAX_SEQ_LENGTH}）：")
+    print(f"Over {INPUT_TOKEN_LIMIT} token threads：")
     for row in oversized:
         print(f"thread_id={row['id']}，token_count={row['token_count']}")
-    print(f"共 {len(oversized)} 个线程超限。")
+    print(f"Total {len(oversized)} threads over limit")
     if results:
         longest = max(results, key=lambda row: row["token_count"])
-        print(f"最长线程：{longest['id']}，{longest['token_count']} token。")
+        print(f"Longest: {longest['id']}，{longest['token_count']} token")
 
 
 if __name__ == "__main__":

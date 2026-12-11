@@ -50,10 +50,10 @@ def fetch_thread_ranking(connection, thread_id: int, user_id: int, vector: list[
         row = cursor.fetchone()
 
     if row is None:
-        raise ValueError(f"线程 {thread_id} 不存在、对用户 {user_id} 不可见，或没有匹配模型的向量。")
+        raise ValueError(f"Thread {thread_id} not exist, not visible to user {user_id} or not embed with current model")
     distance, rank, total_threads = row
     if not math.isfinite(distance):
-        raise ValueError(f"线程 {thread_id} 的余弦距离无效，请检查存储的向量。")
+        raise ValueError(f"Thread {thread_id} has invalid cosine distance, check embedding")
     return distance, rank, total_threads
 
 
@@ -61,9 +61,9 @@ def main() -> None:
     # embed_question 会添加 pipeline 的查询前缀，给它传查询正文。
     query = SEARCH_QUERY.removeprefix("search_query:").lstrip()
     if not query:
-        raise SystemExit("SEARCH_QUERY 的查询正文不能为空。")
+        raise SystemExit("SEARCH_QUERY is empty")
     if type(THREAD_ID) is not int or not -(2**63) <= THREAD_ID < 2**63:
-        raise SystemExit("THREAD_ID 必须是 PostgreSQL bigint 范围内的整数。")
+        raise SystemExit("THREAD_ID not PostgreSQL bigint")
 
     try:
         user_id = pipeline.validate_user_id(USER_ID)
