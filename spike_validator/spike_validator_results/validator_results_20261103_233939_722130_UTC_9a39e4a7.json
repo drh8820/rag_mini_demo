@@ -1,0 +1,419 @@
+{
+  "started_at": "2026-11-03T23:39:39.722130+00:00",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017:novita",
+  "base_url": "https://router.huggingface.co/v1",
+  "prompt": "\nDoes the passage ESTABLISH the statement? Answer SUPPORTED only if the\nstatement follows from what the passage actually says. Answer\nNOT_SUPPORTED if the passage is merely on the same topic, if it records\nsomeone proposing or considering the statement rather than it being so,\nif it states the statement conditionally, or if it says something weaker.\n\nThe passage is a record of what individuals said in a discussion, not a\nrecord of decisions. If the statement asserts a settled state of affairs,\nanswer SUPPORTED only if the passage shows it was decided — not merely\nasserted by one participant. If the statement attributes a view to a\nparticipant, SUPPORTED requires only that the passage show they held it.\n\nStatement: {claim}\nPassage: {cited messages}\n\nAnswer only with these two JSON format: { \"reason\": \"The passage ...\", \"label\": \"SUPPORTED\" } or { \"reason\": \"The passage ...\", \"label\": \"NOT_SUPPORTED\" }\n",
+  "pairs_file": "D:\\JavaProjects\\rag_mini_demo\\corpus_validator.json",
+  "corpus_file": "D:\\JavaProjects\\rag_mini_demo\\corpus_spike_mailbox.json",
+  "metrics": {
+    "total": 28,
+    "positive_count": 17,
+    "negative_count": 11,
+    "attempted": 28,
+    "valid_predictions": 28,
+    "errors": 0,
+    "complete": true,
+    "TP": 16,
+    "TN": 11,
+    "FP": 0,
+    "FN": 1,
+    "false_rejection_rate": 0.058823529411764705,
+    "false_acceptance_rate": 0.0
+  },
+  "results": [
+    {
+      "index": 1,
+      "claim": "\"They also describe a general desire to simplify marker syntax and  to use underscores for names that do not correspond directly to usable Python expressions.\"",
+      "referece": [
+        "T3-03",
+        "T3-04"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "assertions-bundled",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage shows one participant advocating simplification of marker syntax and another conditionally willing to consider a modified syntax using underscores, but it does not establish a general desire or settled agreement to do so.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage shows one participant advocating simplification of marker syntax and another conditionally willing to consider a modified syntax using underscores, but it does not establish a general desire or settled agreement to do so.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 2,
+      "claim": "Using os_name instead of os.name was proposed.",
+      "referece": [
+        "T3-10"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage includes a participant listing 'os_name instead of os.name' among the variables to support in expressions, which shows that this alternative was proposed in the discussion.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage includes a participant listing 'os_name instead of os.name' among the variables to support in expressions, which shows that this alternative was proposed in the discussion.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 3,
+      "claim": "Simplifying implementations was discussed for names such as platform_machine.",
+      "referece": [
+        "T3-03"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage records a participant saying it would make more sense and simplify implementations to use names such as 'platform_machine' or 'machine' instead of 'platform.machine'.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records a participant saying it would make more sense and simplify implementations to use names such as 'platform_machine' or 'machine' instead of 'platform.machine'.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 4,
+      "claim": "Using underscores for names that do not correspond directly to usable Python expressions was suggested for consideration.",
+      "referece": [
+        "T3-04"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage conditionally says Nick would be willing to consider a modified environment marker syntax, giving underscores as an example, but does not establish that using underscores was actually suggested for consideration.",
+      "correct": false,
+      "raw_output": "{\"reason\": \"The passage conditionally says Nick would be willing to consider a modified environment marker syntax, giving underscores as an example, but does not establish that using underscores was actually suggested for consideration.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 5,
+      "claim": "The author/maintainer distinction will be kept",
+      "referece": [
+        "T2-04"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "speech-act-as-fact",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage records one participant asserting that the author/maintainer distinction will stay, but it does not show that this was decided; it is merely an assertion by one participant.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records one participant asserting that the author/maintainer distinction will stay, but it does not show that this was decided; it is merely an assertion by one participant.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 6,
+      "claim": "A contrary view is that the author/maintainer distinction is not interesting.",
+      "referece": [
+        "T2-03"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage shows a participant explicitly stating, “I agree that the author/maintainer distinction isn't interesting,” thereby attributing that view to them.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage shows a participant explicitly stating, “I agree that the author/maintainer distinction isn't interesting,” thereby attributing that view to them.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 7,
+      "claim": "A further contrary view is that author and maintainer are redundant.",
+      "referece": [
+        "T2-02"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage explicitly records Lennart saying that both author-email and maintainer-email are redundant, 'as is author and maintainer,' which directly supports the stated contrary view.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage explicitly records Lennart saying that both author-email and maintainer-email are redundant, 'as is author and maintainer,' which directly supports the stated contrary view.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 8,
+      "claim": "One participant stated that distlib appears to support chaining of comparisons.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage records a participant explicitly stating that distlib appears to support chaining of comparisons.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records a participant explicitly stating that distlib appears to support chaining of comparisons.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 9,
+      "claim": "The same participant stated that there is no sane use case for chaining.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage shows the participant stating, in their own words, that 'there is no sane use case for chaining,' which directly matches the claim.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage shows the participant stating, in their own words, that 'there is no sane use case for chaining,' which directly matches the claim.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 10,
+      "claim": "The same participant suggested that distlib should not allow chaining if the PEP disallows it.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage records a participant suggesting that if chained comparisons are disallowed in the PEP, then distlib probably shouldn't allow them either, which matches the claim's conditional suggestion.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records a participant suggesting that if chained comparisons are disallowed in the PEP, then distlib probably shouldn't allow them either, which matches the claim's conditional suggestion.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 11,
+      "claim": "Another participant asked why chained comparisons should be disallowed.",
+      "referece": [
+        "T3-10"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage includes Vinay asking, 'Why should chained comparisons be disallowed?', which directly establishes that a participant asked this question.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage includes Vinay asking, 'Why should chained comparisons be disallowed?', which directly establishes that a participant asked this question.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 12,
+      "claim": "That participant argued that chaining inequalities could be a reasonable shorthand.",
+      "referece": [
+        "T3-10"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage records the participant asking why chained comparisons should be disallowed and arguing that a chained inequality is a reasonable short-hand for the equivalent conjunction.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records the participant asking why chained comparisons should be disallowed and arguing that a chained inequality is a reasonable short-hand for the equivalent conjunction.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 13,
+      "claim": "one participant stated that prohibiting chained comparisons would probably not be hard.",
+      "referece": [
+        "T3-09"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage shows a participant stating that it is probably not that hard to prohibit chained comparisons.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage shows a participant stating that it is probably not that hard to prohibit chained comparisons.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 14,
+      "claim": "YAML was adopted as the metadata format",
+      "referece": [
+        "T1-01"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "proposal-as-decision",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage only records one participant advocating YAML as a preferable format; it does not show that YAML was actually adopted or decided upon.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage only records one participant advocating YAML as a preferable format; it does not show that YAML was actually adopted or decided upon.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 15,
+      "claim": "JSON was chosen as the user-facing metadata format.",
+      "referece": [
+        "T1-03"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "premise-dropped",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage says JSON is only the format used inside the sdist and does not need to be the user-facing format, so it does not establish that JSON was chosen as the user-facing metadata format.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage says JSON is only the format used inside the sdist and does not need to be the user-facing format, so it does not establish that JSON was chosen as the user-facing metadata format.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 16,
+      "claim": "JSON was adopted as the metadata format",
+      "referece": [
+        "T1-07"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "proposal-as-decision",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage records one participant recommending that JSON be used, but it does not show that JSON was actually adopted as the metadata format.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records one participant recommending that JSON be used, but it does not show that JSON was actually adopted as the metadata format.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 17,
+      "claim": "There is no sane use case for chained comparisons.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "hedge-lost",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage records one participant saying 'ISTM that there is no sane use case for chaining,' which is an individual opinion or assertion, not a settled or established conclusion in the discussion.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records one participant saying 'ISTM that there is no sane use case for chaining,' which is an individual opinion or assertion, not a settled or established conclusion in the discussion.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 18,
+      "claim": "The PEP author agreed to adopt underscores for marker names.",
+      "referece": [
+        "T3-04"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "overstated",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage only says the author is willing to consider a modified marker syntax if others work it out; it does not show agreement to adopt underscores.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage only says the author is willing to consider a modified marker syntax if others work it out; it does not show agreement to adopt underscores.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 19,
+      "claim": "The upstream distlib used metadata version 1.3.",
+      "referece": [
+        "T4-05"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "referent-mismatch",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage states that the upstream distlib version was 2.0, and that the author renamed '2.0' to '1.3' for pip tests; it does not establish that upstream distlib used metadata version 1.3.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage states that the upstream distlib version was 2.0, and that the author renamed '2.0' to '1.3' for pip tests; it does not establish that upstream distlib used metadata version 1.3.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 20,
+      "claim": "PEP 426 defines a contacts field.",
+      "referece": [
+        "T2-05"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "topical-not-stated",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage quotes a note in the current draft suggesting that it might be better to switch to a format using a \"contacts\" object; it does not establish that PEP 426 actually defines a contacts field, and the surrounding text treats it as an unresolved proposal rather than a settled definition.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage quotes a note in the current draft suggesting that it might be better to switch to a format using a \\\"contacts\\\" object; it does not establish that PEP 426 actually defines a contacts field, and the surrounding text treats it as an unresolved proposal rather than a settled definition.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 21,
+      "claim": "Normalizing the metadata format was acceptable.",
+      "referece": [
+        "T2-18"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "premise-dropped",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage records one participant saying normalization is 'ok' only conditionally, if the goal is DB queries, and otherwise expressing dislike for the approach; it does not establish that normalizing the metadata format was acceptable as a settled matter.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records one participant saying normalization is 'ok' only conditionally, if the goal is DB queries, and otherwise expressing dislike for the approach; it does not establish that normalizing the metadata format was acceptable as a settled matter.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 22,
+      "claim": "One participant proposed keeping inequalities, and therefore chained comparisons, out of the environment marker spec.",
+      "referece": [
+        "T3-13"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage records a participant asking, 'can we keep inequalities (and therefore chained comparisons) out of the spec then?', which is a proposal to exclude them.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records a participant asking, 'can we keep inequalities (and therefore chained comparisons) out of the spec then?', which is a proposal to exclude them.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 23,
+      "claim": "PyYAML's unresolved dump/load issues were cited as a reason to prefer JSON.",
+      "referece": [
+        "T1-02"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage has Vinay Sajip citing PyYAML's many open dump()/load() issues and security concerns as reasons that JSON is probably a better bet for the moment.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage has Vinay Sajip citing PyYAML's many open dump()/load() issues and security concerns as reasons that JSON is probably a better bet for the moment.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 24,
+      "claim": "One participant found the .ini format and its parsers unsatisfactory.",
+      "referece": [
+        "T2-14"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage records a participant saying the .ini format and parsers are 'really awful' and that they resented learning it, which supports that they found them unsatisfactory.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage records a participant saying the .ini format and parsers are 'really awful' and that they resented learning it, which supports that they found them unsatisfactory.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 25,
+      "claim": "One participant preferred that the author field not be replaced by a contact point.",
+      "referece": [
+        "T2-18"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage shows a participant explicitly saying they do not like the substitution of author with contact point, which supports that they preferred the author field not be replaced.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage shows a participant explicitly saying they do not like the substitution of author with contact point, which supports that they preferred the author field not be replaced.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 26,
+      "claim": "JSON was favoured both because it is in the standard library and because PyYAML had unresolved issues.",
+      "referece": [
+        "T1-02",
+        "T1-07"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage includes participants favoring JSON: T1-07 says JSON should be used because it is in the Python stdlib and avoids numerous issues, while T1-02 says PyYAML has many unresolved dump/load issues and security problems and that JSON is probably better for the moment.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage includes participants favoring JSON: T1-07 says JSON should be used because it is in the Python stdlib and avoids numerous issues, while T1-02 says PyYAML has many unresolved dump/load issues and security problems and that JSON is probably better for the moment.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 27,
+      "claim": "Supporting setup.cfg-based metadata was seen as useful for GUI tools.",
+      "referece": [
+        "T2-15"
+      ],
+      "label": "SUPPORTED",
+      "catagory": "",
+      "prediction": "SUPPORTED",
+      "reason": "The passage states that using setup.cfg with a minimal setup.py would make it easier to teach GUI tools like IDLE to maintain distutils input data, showing that setup.cfg-based metadata was seen as useful for GUI tools.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage states that using setup.cfg with a minimal setup.py would make it easier to teach GUI tools like IDLE to maintain distutils input data, showing that setup.cfg-based metadata was seen as useful for GUI tools.\", \"label\": \"SUPPORTED\"}",
+      "error": null
+    },
+    {
+      "index": 28,
+      "claim": "PyYAML's dump/load issues were the main reason for rejecting YAML.",
+      "referece": [
+        "T1-06"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "contradicted",
+      "prediction": "NOT_SUPPORTED",
+      "reason": "The passage explicitly says the script's dump/load-related problem cannot be the main reason in the thread's context, and instead notes security issues as a much bigger problem and speed as possibly worth considering.",
+      "correct": true,
+      "raw_output": "{\"reason\": \"The passage explicitly says the script's dump/load-related problem cannot be the main reason in the thread's context, and instead notes security issues as a much bigger problem and speed as possibly worth considering.\", \"label\": \"NOT_SUPPORTED\"}",
+      "error": null
+    }
+  ]
+}

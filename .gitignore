@@ -6,4 +6,9 @@ __pycache__/
 .env.*
 !.env.example
 
+.bak/
+
 .ipynb_checkpoints/
+
+pipeline_runs/
+pipeline_validation_logs/

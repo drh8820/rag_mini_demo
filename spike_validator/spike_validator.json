@@ -1,0 +1,232 @@
+{
+  "source": "distutils-sig mailing list archive",
+  "note": "共28个配对，17个正例，11个反例；包含原表备注标注不计入的2条。referece为消息ID数组，catagory为空时保留空字符串。",
+  "val_pairs": [
+    {
+      "claim": "\"They also describe a general desire to simplify marker syntax and  to use underscores for names that do not correspond directly to usable Python expressions.\"",
+      "referece": [
+        "T3-03",
+        "T3-04"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "assertions-bundled"
+    },
+    {
+      "claim": "Using os_name instead of os.name was proposed.",
+      "referece": [
+        "T3-10"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "Simplifying implementations was discussed for names such as platform_machine.",
+      "referece": [
+        "T3-03"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "Using underscores for names that do not correspond directly to usable Python expressions was suggested for consideration.",
+      "referece": [
+        "T3-04"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "The author/maintainer distinction will be kept",
+      "referece": [
+        "T2-04"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "speech-act-as-fact"
+    },
+    {
+      "claim": "A contrary view is that the author/maintainer distinction is not interesting.",
+      "referece": [
+        "T2-03"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "A further contrary view is that author and maintainer are redundant.",
+      "referece": [
+        "T2-02"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "One participant stated that distlib appears to support chaining of comparisons.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "The same participant stated that there is no sane use case for chaining.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "The same participant suggested that distlib should not allow chaining if the PEP disallows it.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "Another participant asked why chained comparisons should be disallowed.",
+      "referece": [
+        "T3-10"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "That participant argued that chaining inequalities could be a reasonable shorthand.",
+      "referece": [
+        "T3-10"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "one participant stated that prohibiting chained comparisons would probably not be hard.",
+      "referece": [
+        "T3-09"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "YAML was adopted as the metadata format",
+      "referece": [
+        "T1-01"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "proposal-as-decision"
+    },
+    {
+      "claim": "JSON was chosen as the user-facing metadata format.",
+      "referece": [
+        "T1-03"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "premise-dropped"
+    },
+    {
+      "claim": "JSON was adopted as the metadata format",
+      "referece": [
+        "T1-07"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "proposal-as-decision"
+    },
+    {
+      "claim": "There is no sane use case for chained comparisons.",
+      "referece": [
+        "T3-01"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "hedge-lost"
+    },
+    {
+      "claim": "The PEP author agreed to adopt underscores for marker names.",
+      "referece": [
+        "T3-04"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "overstated"
+    },
+    {
+      "claim": "The upstream distlib used metadata version 1.3.",
+      "referece": [
+        "T4-05"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "referent-mismatch"
+    },
+    {
+      "claim": "PEP 426 defines a contacts field.",
+      "referece": [
+        "T2-05"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "topical-not-stated"
+    },
+    {
+      "claim": "Normalizing the metadata format was acceptable.",
+      "referece": [
+        "T2-18"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "premise-dropped"
+    },
+    {
+      "claim": "One participant proposed keeping inequalities, and therefore chained comparisons, out of the environment marker spec.",
+      "referece": [
+        "T3-13"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "PyYAML's unresolved dump/load issues were cited as a reason to prefer JSON.",
+      "referece": [
+        "T1-02"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "One participant found the .ini format and its parsers unsatisfactory.",
+      "referece": [
+        "T2-14"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "One participant preferred that the author field not be replaced by a contact point.",
+      "referece": [
+        "T2-18"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "JSON was favoured both because it is in the standard library and because PyYAML had unresolved issues.",
+      "referece": [
+        "T1-02",
+        "T1-07"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "Supporting setup.cfg-based metadata was seen as useful for GUI tools.",
+      "referece": [
+        "T2-15"
+      ],
+      "label": "SUPPORTED",
+      "catagory": ""
+    },
+    {
+      "claim": "PyYAML's dump/load issues were the main reason for rejecting YAML.",
+      "referece": [
+        "T1-06"
+      ],
+      "label": "NOT_SUPPORTED",
+      "catagory": "contradicted"
+    }
+  ]
+}
